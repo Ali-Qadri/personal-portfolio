@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: Hisaab, a multi-tenant sales tax invoicing app for Pakistani businesses with real-time FBR reporting. Product design and full-stack development by Ali Qadri.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hisaab - Case study by Ali Qadri">
+  <meta property="og:description" content="Sales tax invoicing for Pakistani businesses, reported to FBR in real time.">
+  <meta property="og:image" content="dashboard.png">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311141B'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23D9EED2'%3EAQ%3C/text%3E%3C/svg%3E">
+  <title>Hisaab - Case study - Ali Qadri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../case-study.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the case study</a>
+  <header class="nav" data-nav>
+    <div class="container nav__row">
+      <a class="nav__mark" href="../../index.html">Ali Qadri</a>
+      <nav class="nav__links" aria-label="Portfolio">
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#experience">Experience</a>
+      </nav>
+      <a class="nav__next" href="../ilmlink/case-study.html">Next: ilmlink</a>
+      <a class="btn btn--small" href="mailto:designwithsyed@gmail.com">Email me</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <header class="hero">
+      <h1>Hisaab</h1>
+      <p class="byline">Case study, SaaS product design and full-stack development, <time>2026</time></p>
+      <p class="lead">Hisaab is a multi-tenant web app where a registered business issues sales tax invoices, records payments, follows overdue customers and reads its tax position at a glance. Every issued invoice is sent to the Federal Board of Revenue in real time.</p>
+
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Product design, UI design, front-end and back-end development</dd></div>
+        <div><dt>Platform</dt><dd>Responsive web app for desktop, tablet and mobile, plus a public marketing site</dd></div>
+        <div><dt>Stack</dt><dd>Next.js 15, React 19, TypeScript, Laravel 12, Sanctum, SQLite and PostgreSQL</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+
+      <div class="stats" aria-label="Project at a glance">
+        <div class="stat"><b>24</b><span>screens designed and built</span></div>
+        <div class="stat"><b>54</b><span>API endpoints</span></div>
+        <div class="stat"><b>12</b><span>database migrations</span></div>
+        <div class="stat"><b>5</b><span>tax authorities modelled</span></div>
+      </div>
+
+      <figure class="shot-main">
+        <a href="dashboard.png" target="_blank" rel="noopener"><img src="dashboard.png" width="1600" height="1000" alt="Hisaab dashboard showing monthly sales, unpaid money, overdue invoices, sales tax and a six-month sales chart"></a>
+        <figcaption>The dashboard answers the owner’s daily questions in one view: sales, receivables, overdue invoices and sales tax.</figcaption>
+      </figure>
+    </header>
+
+    <section>
+      <p class="side">Overview</p>
+      <h2>Compliance should not feel like accounting</h2>
+      <p>Pakistan’s sales tax rules require registered businesses to send every sale invoice to FBR in real time through FBR’s Digital Invoicing system. The printed invoice must carry FBR’s invoice number, a QR code and the Digital Invoicing logo.</p>
+      <p>Large companies usually manage this through ERP vendors. Small and mid-sized traders, pharmacies, builders and textile units often still use Excel or paper books, and invoicing and collections are easy to lose track of.</p>
+      <p>The product goals were clear: make compliance happen in the issue click, answer how the business is doing in five seconds, keep every business isolated, and use plain language for people who are not accountants.</p>
+    </section>
+
+    <section>
+      <p class="side">Users</p>
+      <h2>One app, three kinds of work</h2>
+      <table>
+        <thead><tr><th>User</th><th>What they need</th></tr></thead>
+        <tbody>
+          <tr><td>Business owner</td><td>A quick read of sales, cash owed and tax due, with confidence that invoices are compliant.</td></tr>
+          <tr><td>Accounts / billing staff</td><td>Fast entry from saved customers and products, payments against invoices and printable documents.</td></tr>
+          <tr><td>Platform administrator</td><td>Approve businesses, suspend or reactivate accounts and see platform totals.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <p class="side">Approach</p>
+      <h2>Rules research through working flows</h2>
+      <ol class="steps">
+        <li><div><b>Research</b>Mapped PRAL’s Digital Invoicing API specification and the Sales Tax Rules to numbering, QR printing, pre-issue validation and error handling.</div></li>
+        <li><div><b>Structure</b>Defined business, branch, customer, supplier, product, invoice and payment objects, plus the draft → issued → paid / partly paid and void lifecycle.</div></li>
+        <li><div><b>Design</b>Designed the marketing site, authentication, dashboard, lists, invoice editor, print layout, reports and admin console.</div></li>
+        <li><div><b>Build</b>Built a Laravel REST API and Next.js front end, with tenant scoping shared across every business.</div></li>
+        <li><div><b>Verify</b>Tested sign-up, issuing and payment flows, totals and cross-business isolation through an end-to-end API test.</div></li>
+      </ol>
+    </section>
+
+    <section>
+      <p class="side">The product</p>
+      <h2>The marketing site sells the outcome</h2>
+      <p>The landing page leads with the result: sales tax invoices reported to FBR. A tilted invoice with a reported stamp shows the product at work. Supporting pages cover features, FBR reporting, about, terms, privacy, cookies and a disclaimer.</p>
+      <figure>
+        <a href="landing.jpg" target="_blank" rel="noopener"><img loading="lazy" src="landing.jpg" width="1600" height="1000" alt="Hisaab marketing page with a large headline about FBR reporting and a stacked sales tax invoice illustration"></a>
+        <figcaption>Landing page: clear outcome, calm hierarchy and a live example of the printed invoice.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Sign-in</p>
+      <h2>Account access is both clear and secure</h2>
+      <p>Sign-up creates the business workspace and first admin together. Login supports email codes for two-step verification, password reset by code and signed-in device management.</p>
+      <figure>
+        <a href="login.jpg" target="_blank" rel="noopener"><img loading="lazy" src="login.jpg" width="1600" height="1000" alt="Hisaab login screen beside a deep navy brand panel describing the connected business command centre"></a>
+        <figcaption>Login keeps the business name and the next action visible while presenting a focused form.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Dashboard</p>
+      <h2>Five-second business context</h2>
+      <p>Four numbers answer the owner’s daily questions: sales this month, money waiting to be paid, overdue invoices and sales tax charged. Below them sit a six-month sales chart, FBR connection status and recent invoices.</p>
+      <figure>
+        <a href="dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="dashboard.png" width="1600" height="1000" alt="Hisaab dashboard in a desktop layout with sidebar navigation and recent invoices"></a>
+        <figcaption>Each KPI links to the list or report that explains it.</figcaption>
+      </figure>
+      <figure>
+        <a href="mobile.png" target="_blank" rel="noopener" class="shot-narrow"><img loading="lazy" src="mobile.png" width="390" height="844" alt="Hisaab dashboard on a phone, with a menu button, stacked KPIs and compact actions"></a>
+        <figcaption>On phones the sidebar becomes a menu and KPI cards become a single clear column.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Invoices</p>
+      <h2>Invoice states match how people talk</h2>
+      <p>Filters for drafts, unpaid, overdue, paid and void match everyday billing language. Status colours always include text, and drafts remain editable. Once issued, an invoice receives a fiscal-year number and becomes locked.</p>
+      <figure>
+        <a href="invoices.png" target="_blank" rel="noopener"><img loading="lazy" src="invoices.png" width="1600" height="1000" alt="Hisaab invoice list with status filters, customers, dates, dues and balances"></a>
+        <figcaption>The list makes draft, overdue, partly paid and paid work easy to scan.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Printable invoice</p>
+      <h2>The document is the product view</h2>
+      <p>The print layout carries the seller’s NTN and address, buyer information, line items, tax and totals. When connected to FBR, the FBR invoice number and QR code print on the document. Payment, void and print stay close by.</p>
+      <figure>
+        <a href="invoice.png" target="_blank" rel="noopener"><img loading="lazy" src="invoice.png" width="1600" height="1000" alt="Hisaab sales tax invoice with seller and buyer details, line item tax breakdown and totals"></a>
+        <figcaption>A single invoice view works on screen, for action, and on paper, for the customer.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Reports</p>
+      <h2>Prepared for the period, not just the dashboard</h2>
+      <p>Reports cover sales with and without tax, sales tax grouped by rate and money owed by aging. They give the billing team a useful monthly return starting point and help owners follow up at the right time.</p>
+      <figure>
+        <a href="reports.png" target="_blank" rel="noopener"><img loading="lazy" src="reports.png" width="1600" height="1000" alt="Hisaab reports page with sales totals, tax by rate and accounts receivable aging"></a>
+        <figcaption>Period selection controls sales totals, tax summary and receivable aging together.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="side">Engineering</p>
+      <h2>FBR reporting as a real product action</h2>
+      <ol class="steps">
+        <li><div><b>Validate before issue</b>The invoice is checked against FBR’s rules before numbering, keeping corrections in the draft state.</div></li>
+        <li><div><b>Report on issue</b>Issuing sends the invoice to FBR in real time and stores FBR’s invoice number.</div></li>
+        <li><div><b>Keep a history</b>Request and response logs remain attached to each invoice so failures can be traced and retried.</div></li>
+        <li><div><b>Built to extend</b>A gateway interface separates the app from each tax authority. PRAL is implemented; Haball and the provincial authorities are modelled behind the same interface.</div></li>
+      </ol>
+
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td>Web app</td><td>Next.js 15, React 19, TypeScript</td><td>App Router, static export and self-hosted fonts</td></tr>
+          <tr><td>API</td><td>Laravel 12, PHP 8.3+, Sanctum</td><td>JSON REST API, auth, rate limits and security headers</td></tr>
+          <tr><td>Data</td><td>SQLite, PostgreSQL</td><td>Tenant-scoped tables and numbering per business and fiscal year</td></tr>
+          <tr><td>Email</td><td>Laravel Mail</td><td>Verification, password reset, security alerts and account notices</td></tr>
+          <tr><td>Hosting</td><td>Docker Compose or cPanel</td><td>Deployment guides for containers and shared hosting</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <p class="side">Security</p>
+      <h2>Isolation and accounting rules live on the server</h2>
+      <p>Every request resolves the user’s business server-side, and every query is scoped to it. The end-to-end test confirms that one business cannot read another’s records.</p>
+      <p>Two-step login uses email codes, invoice issuing requires a verified email, and users can review signed-in devices and sign out remote sessions. Password and security-setting changes trigger alert emails. New businesses wait for admin approval, suspending a business signs out all its users, and invoice totals are calculated server-side.</p>
+    </section>
+
+    <section>
+      <p class="side">Visual design</p>
+      <h2>Calm, trustworthy and specific</h2>
+      <p>The system uses warm off-white surfaces, deep navy structure and green for action and positive money. Red is reserved for overdue amounts and destructive actions, so it always means “act now.”</p>
+      <div class="swatches" aria-label="Hisaab design palette">
+        <div class="swatch"><i style="background:#2E7D1E"></i><b>Green</b><span>#2E7D1E · action</span></div>
+        <div class="swatch"><i style="background:#0B1B3D"></i><b>Navy</b><span>#0B1B3D · structure</span></div>
+        <div class="swatch"><i style="background:#F8F9FA"></i><b>Off-white</b><span>#F8F9FA · canvas</span></div>
+        <div class="swatch"><i style="background:#C63D32"></i><b>Red</b><span>Overdue · destructive</span></div>
+      </div>
+      <p>Instrument Sans gives the interface a clear, friendly voice. Geist Mono keeps amounts fixed-width in tables and invoices. The logo combines a receipt mark with the Hisaab wordmark.</p>
+    </section>
+
+    <section>
+      <p class="side">Outcome</p>
+      <h2>Built end to end, ready for a live FBR token</h2>
+      <p>Hisaab works end to end: businesses can sign up, set up their profile, add customers and products, issue numbered sales tax invoices, take full or partial payments and read sales, tax and receivables reports. The FBR integration follows PRAL’s published specification and is ready for sandbox testing with a real token.</p>
+      <p>Next, the plan is to run PRAL’s sandbox scenarios and move the first businesses to production, add debit and credit notes, team roles and PDF/email delivery, then expand provincial tax reporting behind the existing gateway interface.</p>
+      <p>Note: screenshots use made-up demo data. FBR, PRAL, Haball, SRB, PRA, KPRA and BRA are named for context only; Hisaab is not endorsed by or affiliated with them.</p>
+      <div class="actions">
+        <a class="btn" href="../../index.html">Back to portfolio</a>
+        <a href="https://github.com/Ali-Qadri/Hisaab-InvoicePro" target="_blank" rel="noopener noreferrer">View the source</a>
+        <a href="../ilmlink/case-study.html">Read the ilmlink case study</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <p class="foot__mark">Ali Qadri</p>
+      <p>Product developer and designer, Karachi</p>
+      <a href="mailto:designwithsyed@gmail.com">designwithsyed@gmail.com</a>
+    </div>
+  </footer>
+  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor__label" data-cursor-label></span></div>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="../../Assets/js/site.js"></script>
+</body>
+</html>
