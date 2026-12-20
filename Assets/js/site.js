@@ -230,7 +230,7 @@
       if (!hero) return;
       const frame = hero.querySelector('[data-hero-media] .frame');
       const container = hero.querySelector('.hero__grid');
-      const fades = hero.querySelectorAll('.hero__head, .hero__aside, .hero__caption');
+      const fades = hero.querySelectorAll('.hero__head, .hero__caption');
       const nav = document.querySelector('[data-nav]');
 
       // Layout positions (offsets ignore transforms), measured as if the hero sits at the top of the screen.

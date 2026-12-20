@@ -76,7 +76,7 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 }
 .hero__head .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .hero__head .w > span { display: inline-block; }
-.hero__aside { grid-column: 1 / 5; align-self: end; display: grid; gap: var(--space-lg); }
+.hero__aside { grid-column: 1 / 5; align-self: start; display: grid; gap: var(--space-lg); }
 .hero__lede { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 30ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .hero__media { grid-column: 5 / -1; margin: 0; position: relative; z-index: var(--z-raised); transform-origin: 50% 50%; }
